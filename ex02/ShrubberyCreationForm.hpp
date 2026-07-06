@@ -21,7 +21,7 @@ public:
 	int getSign() const;
     int getExec() const;
     void beSigned(Bureaucrat &bur);
-    void Fexecute(Bureaucrat const & executor);
+    void Fexecute(Bureaucrat const & executor) const;
     class GradeTooHighException : std::exception
     {
         const char *what() const throw();

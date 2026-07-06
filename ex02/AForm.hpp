@@ -5,12 +5,13 @@
 
 class AForm
 {
-private:
+protected:
     const std::string _name;
     bool _signed;
     const int _gradeSignIn;
     const int _gradeExec;
-public:
+    public:
+    virtual void Fexecute(Bureaucrat const & executor) const = 0;
     AForm();
     AForm(std::string _name, int sign, int exec);
     AForm(AForm &other);
@@ -22,7 +23,7 @@ public:
 	int getSign() const;
     int getExec() const;
     void beSigned(Bureaucrat &bur);
-    void execute(Bureaucrat const & bur) const;
+    virtual void execute(Bureaucrat const & bur) const;
     class GradeTooHighException : std::exception
     {
         const char *what() const throw();

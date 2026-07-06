@@ -61,15 +61,16 @@ void AForm::beSigned(Bureaucrat &bur)
     return;
 }
 
-void AForm::execute(Bureaucrat const & executor) const
+void AForm::execute(const Bureaucrat& executor) const
 {
     //checker si il est signer
     if (this->getSigned() == 0)
         throw(NotSigned());
-    //checker si e bur a le grade pour signer
     if (executor.getGrade() > this->getExec())
         throw(GradeTooHighException());
     std::cout << "Exec Shrubbery creation Form" << std::endl;
+    //redirection fexec comment faire?
+    this->Fexecute();
 }
 
 const char *AForm::GradeTooHighException::what() const throw()

@@ -62,7 +62,7 @@ void PresidentialPardonForm::beSigned(Bureaucrat &bur)
 
 void PresidentialPardonForm::Fexecute(Bureaucrat const & executor)
 {
-    std::cout << "Exec Shrubbery creation Form" << std::endl;
+    std::cout << "Exec Presidential creation Form" << std::endl;
     //checker si il est signer
     if (this->getSigned() == 0)
         throw(NotSigned());
