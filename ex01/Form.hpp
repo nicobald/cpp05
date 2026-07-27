@@ -13,7 +13,7 @@ private:
 public:
     Form();
     Form(std::string _name, int sign, int exec);
-    Form(Form &other);
+    Form(const Form &other);
     Form& operator=(const Form &other);
     ~Form();
     std::string getName() const;
@@ -21,8 +21,8 @@ public:
     void setSigned();
 	int getSign() const;
     int getExec() const;
-    void beSigned(Bureaucrat &bur);
-    class GradeTooHighException : std::exception
+    void beSigned(const Bureaucrat &bur);
+    class GradeTooHighException : public std::exception
     {
         const char *what() const throw();
     };
@@ -37,4 +37,4 @@ public:
 };
 
 
-std::ostream& operator<<(std::ostream &out, Form &n);
+std::ostream& operator<<(std::ostream &out, const Form &n);

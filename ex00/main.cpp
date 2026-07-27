@@ -16,14 +16,14 @@ int main()
 	}
 	try {
 		Bureaucrat Bur1("Pab", 50);
-		Bur1.decGrade(200);
+		Bur1.decGrade();
 	}
 	catch (const std::exception& e) {
 		std::cerr << "Exception caught: "<< e.what() << std::endl;
 	}
 	try {
 		Bureaucrat Bur1("Sam", 50);
-		Bur1.incGrade(200);
+		Bur1.incGrade();
 	}
 	catch (const std::exception& e) {
 		std::cerr << "Exception caught: "<< e.what() << std::endl;

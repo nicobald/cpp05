@@ -5,16 +5,16 @@ PresidentialPardonForm ::~PresidentialPardonForm ()
     std::cout << "Constructor Called" << std::endl;
 }
 
-PresidentialPardonForm ::PresidentialPardonForm () : _name("Default"), _signed(0), _gradeExec(5), _gradeSignIn(25)
+PresidentialPardonForm ::PresidentialPardonForm () : AForm("Default", 25, 5)
 {
     std::cout << "Default constructor Called" << std::endl;
 }
 
-PresidentialPardonForm ::PresidentialPardonForm (std::string _name, int sign, int exec) : _name(_name), _signed(0), _gradeExec(exec), _gradeSignIn(sign)
+PresidentialPardonForm ::PresidentialPardonForm (std::string _name, int sign, int exec) : AForm(_name, sign, exec)
 {
     std::cout << "Constructor called" << std::endl;
 }
-PresidentialPardonForm ::PresidentialPardonForm(PresidentialPardonForm  &other)  : _name(other._name), _signed(0), _gradeExec(other._gradeExec), _gradeSignIn(other._gradeSignIn)
+PresidentialPardonForm ::PresidentialPardonForm(const PresidentialPardonForm  &other)  :AForm(other._name, other._gradeSignIn, other._gradeExec)
 {
     std::cout << "Copy Constructor called" << std::endl;
 }
@@ -26,51 +26,10 @@ PresidentialPardonForm& PresidentialPardonForm::operator=(const PresidentialPard
     return(*this);
 }
 
-std::string PresidentialPardonForm::getName() const
+void PresidentialPardonForm::execute(Bureaucrat const & executor) const
 {
-    return(_name);
-}
-
-int PresidentialPardonForm::getSign() const
-{
-    return(_gradeSignIn);
-}
-
-int PresidentialPardonForm::getExec() const
-{
-    return(_gradeExec);
-}
-bool PresidentialPardonForm::getSigned() const
-{
-    return(_signed);
-}
-
-void PresidentialPardonForm::setSigned() 
-{
-    _signed = 1;
-}
-void PresidentialPardonForm::beSigned(Bureaucrat &bur)
-{
-    std::cout << "be Signed " << std::endl;
-    if (this->getSigned() == 1)
-        throw(AlreadySigned());
-    if (bur.getGrade() > this->getSign())
-        throw(GradeTooLowException());
-    this->setSigned();
-    return;
-}
-
-void PresidentialPardonForm::Fexecute(Bureaucrat const & executor)
-{
-    std::cout << "Exec Presidential creation Form" << std::endl;
-    //checker si il est signer
-    if (this->getSigned() == 0)
-        throw(NotSigned());
-    //checker si e bur a le grade pour signer
-    if (executor.getGrade() > this->getExec())
-        throw(GradeTooHighException());
-    //exec
-    std::cout << *this << " has been pardoned by Zaphod Beeblebrox" << std::endl;
+    this->checkExecutionRights(executor);
+    std::cout << this->_name << " has been pardoned by Zaphod Beeblebrox." << std::endl;
 }
 
 const char *PresidentialPardonForm::GradeTooHighException::what() const throw()

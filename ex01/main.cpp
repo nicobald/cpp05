@@ -31,7 +31,7 @@ int main()
 	Bureaucrat Bur3("Bur3", 1);
 	Form Form3("Form3", 9, 8);
 	try {
-		Bur3.incGrade(1);
+		Bur3.incGrade();
 	}
 	catch (const std::exception& e) {
 		std::cerr << "Exception caught: "<< e.what() << std::endl;

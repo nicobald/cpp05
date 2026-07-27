@@ -1,6 +1,6 @@
 #include "Form.hpp"
 
-Form::Form() : _name("Default"), _gradeSignIn(50), _gradeExec(50), _signed(0)
+Form::Form() : _name("Default"), _signed(0), _gradeSignIn(50), _gradeExec(50)
 {
     std::cout << "Constructor called for " << (*this) << std::endl;
 }
@@ -12,10 +12,14 @@ Form::~Form()
 
 Form::Form(std::string name, int sign, int exec) : _name(name), _signed(0), _gradeSignIn(sign), _gradeExec(exec)
 {
+    if (sign < 1 || exec < 1)
+        throw(Form::GradeTooHighException());
+    if (sign > 150 || exec > 150)
+        throw(Form::GradeTooLowException());
     std::cout << "Constructor called for " << (*this) << std::endl;
 }
 
-Form::Form(Form &other) : _name(other._name), _gradeSignIn(other._gradeSignIn), _gradeExec(other._gradeExec), _signed(other._signed)
+Form::Form(const Form &other) : _name(other._name), _signed(other._signed), _gradeSignIn(other._gradeSignIn), _gradeExec(other._gradeExec)
 {
     std::cout << "Destructor called for " << (*this) << std::endl;
 }
@@ -50,7 +54,7 @@ void Form::setSigned()
 {
     _signed = 1;
 }
-void Form::beSigned(Bureaucrat &bur)
+void Form::beSigned(const Bureaucrat &bur)
 {
     std::cout << "be Signed " << std::endl;
     if (this->getSigned() == 1)
@@ -75,8 +79,8 @@ const char *Form::AlreadySigned::what() const throw()
     return("AlreadySigned");
 }
 
-std::ostream& operator<<(std::ostream &out, Form &n)
+std::ostream& operator<<(std::ostream &out, const Form &n)
 {
-    out << "Form " << n.getName() << " signGrade " << n.getSign() << " execGrade " << n.getExec() << std::endl;
+    out << "Form " << n.getName() << " signGrade " << n.getSign() << " execGrade " << n.getExec();
     return(out);
 }

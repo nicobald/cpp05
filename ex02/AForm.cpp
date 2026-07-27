@@ -1,6 +1,6 @@
 #include "AForm.hpp"
 
-AForm::AForm() : _name("Default"), _gradeSignIn(50), _gradeExec(50), _signed(0)
+AForm::AForm() : _name("Default"), _signed(0), _gradeSignIn(50), _gradeExec(50)
 {
     std::cout << "Constructor called for " << (*this) << std::endl;
 }
@@ -12,10 +12,14 @@ AForm::~AForm()
 
 AForm::AForm(std::string name, int sign, int exec) : _name(name), _signed(0), _gradeSignIn(sign), _gradeExec(exec)
 {
+    if (sign < 1 || exec < 1)
+        throw(AForm::GradeTooHighException());
+    if (sign > 150 || exec > 150)
+        throw(AForm::GradeTooLowException());
     std::cout << "Constructor called for " << (*this) << std::endl;
 }
 
-AForm::AForm(AForm &other) : _name(other._name), _gradeSignIn(other._gradeSignIn), _gradeExec(other._gradeExec), _signed(other._signed)
+AForm::AForm(const AForm &other) : _name(other._name), _signed(other._signed), _gradeSignIn(other._gradeSignIn), _gradeExec(other._gradeExec)
 {
     std::cout << "Destructor called for " << (*this) << std::endl;
 }
@@ -50,7 +54,7 @@ void AForm::setSigned()
 {
     _signed = 1;
 }
-void AForm::beSigned(Bureaucrat &bur)
+void AForm::beSigned(const Bureaucrat &bur)
 {
     std::cout << "be Signed " << std::endl;
     if (this->getSigned() == 1)
@@ -61,16 +65,12 @@ void AForm::beSigned(Bureaucrat &bur)
     return;
 }
 
-void AForm::execute(const Bureaucrat& executor) const
+void AForm::checkExecutionRights(const Bureaucrat& executor) const
 {
-    //checker si il est signer
     if (this->getSigned() == 0)
         throw(NotSigned());
     if (executor.getGrade() > this->getExec())
         throw(GradeTooHighException());
-    std::cout << "Exec Shrubbery creation Form" << std::endl;
-    //redirection fexec comment faire?
-    this->Fexecute();
 }
 
 const char *AForm::GradeTooHighException::what() const throw()
@@ -92,8 +92,8 @@ const char *AForm::NotSigned::what() const throw()
     return("NotSigned");
 }
 
-std::ostream& operator<<(std::ostream &out, AForm &n)
+std::ostream& operator<<(std::ostream &out, const AForm &n)
 {
-    out << "AForm " << n.getName() << " signGrade " << n.getSign() << " execGrade " << n.getExec() << std::endl;
+    out << "AForm " << n.getName() << " signGrade " << n.getSign() << " execGrade " << n.getExec();
     return(out);
 }

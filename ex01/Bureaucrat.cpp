@@ -40,18 +40,18 @@ int Bureaucrat::getGrade() const
 {
     return (_grade);
 }
-void Bureaucrat::incGrade(const int grade)
+void Bureaucrat::incGrade()
 {
-    _grade -= grade;
-    if (_grade < 1)
+    if (_grade - 1 < 1)
         throw(GradeToHigh());
+    _grade--;
     std::cout << "incGrade called" << std::endl;
 }
-void Bureaucrat::decGrade(const int grade)
+void Bureaucrat::decGrade()
 {
-    _grade += grade;
-    if (_grade > 150)
+    if (_grade + 1 > 150)
         throw(GradeToLow());
+    _grade++;
     std::cout << "decGrade called" << std::endl;
 }
 const char *Bureaucrat::GradeToHigh::what() const throw()
@@ -76,8 +76,8 @@ void Bureaucrat::signForm(Form& form)
     }
 }
 
-std::ostream& operator<<(std::ostream& out, Bureaucrat& n)
+std::ostream& operator<<(std::ostream& out, const Bureaucrat& n)
 {
-    out << "Bureaucrat " << n.getName() << " grade " << n.getGrade() << std::endl;
-    return (out); 
+    out << n.getName() << ", bureaucrat grade " << n.getGrade() << ".";
+    return (out);
 }

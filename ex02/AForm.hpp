@@ -10,11 +10,11 @@ protected:
     bool _signed;
     const int _gradeSignIn;
     const int _gradeExec;
+    void checkExecutionRights(Bureaucrat const & executor) const;
     public:
-    virtual void Fexecute(Bureaucrat const & executor) const = 0;
     AForm();
     AForm(std::string _name, int sign, int exec);
-    AForm(AForm &other);
+    AForm(const AForm &other);
     AForm& operator=(const AForm &other);
     virtual ~AForm();
     std::string getName() const;
@@ -22,9 +22,9 @@ protected:
     void setSigned();
 	int getSign() const;
     int getExec() const;
-    void beSigned(Bureaucrat &bur);
-    virtual void execute(Bureaucrat const & bur) const;
-    class GradeTooHighException : std::exception
+    void beSigned(const Bureaucrat &bur);
+    virtual void execute(Bureaucrat const & executor) const = 0;
+    class GradeTooHighException : public std::exception
     {
         const char *what() const throw();
     };
@@ -43,4 +43,4 @@ protected:
 };
 
 
-std::ostream& operator<<(std::ostream &out, AForm &n);
+std::ostream& operator<<(std::ostream &out, const AForm &n);

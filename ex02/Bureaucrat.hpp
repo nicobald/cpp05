@@ -19,8 +19,8 @@ public:
     ~Bureaucrat();
 	std::string getName() const;
 	int getGrade() const;
-	void incGrade(const int grade);
-	void decGrade(const int grade);
+	void incGrade();
+	void decGrade();
 	void signForm(AForm &For);
 	void executeForm(AForm const &form);
 	class GradeToHigh : public std::exception 
@@ -33,4 +33,4 @@ public:
 	};
 };
 
-std::ostream& operator<<(std::ostream& out, Bureaucrat& n);
+std::ostream& operator<<(std::ostream& out, const Bureaucrat& n);

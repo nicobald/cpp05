@@ -32,10 +32,10 @@ int main()
 		std::cerr << "Exception caught: "<< e.what() << std::endl;
 	}
 	std::cout << "---TEST GRAGE TOO HIGH---" << std::endl;
-	Bureaucrat Bur3("Bur3", 1);
+	Bureaucrat Bur3("Bur3", 10);
 	AForm *Form3 = new ShrubberyCreationForm("Form3", 25, 5);
 	try {
-		Bur3.incGrade(1);
+		Bur3.incGrade();
 	}
 	catch (const std::exception& e) {
 		std::cerr << "Exception caught: "<< e.what() << std::endl;
@@ -43,8 +43,10 @@ int main()
 	std::cout << "---TEST GRAGE EXEC---" << std::endl;
 	try 
 	{
-		Bur3.signForm(Form3);
-		Bur3.executeForm(Form3);
+		std::cout << "before sign: " << Form3->getSigned() << std::endl;
+		Bur3.signForm(*Form3);
+		std::cout << "after sign: " << Form3->getSigned() << std::endl;
+		Bur3.executeForm(*Form3);
 	}
 	catch (const std::exception& e) {
 		std::cerr << "Exception caught: "<< e.what() << std::endl;
@@ -69,5 +71,8 @@ int main()
 	// catch (const std::exception& e) {
 	// 	std::cerr << "Exception caught: "<< e.what() << std::endl;
 	// }
+	delete Form1;
+	delete Form2;
+	delete Form3;
     return (0);
 }
